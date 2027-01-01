@@ -7,8 +7,8 @@ export default function Logo({ compact = false }) {
       </div>
       {/* Wordmark (hidden in compact mode) */}
       {!compact && (
-        <span className="font-bold text-white tracking-tight">
-          Peer<span className="text-violet-400">Patch</span>
+        <span className="font-bold text-zinc-900 dark:text-white tracking-tight">
+          Peer<span className="text-violet-600 dark:text-violet-400">Patch</span>
         </span>
       )}
     </div>

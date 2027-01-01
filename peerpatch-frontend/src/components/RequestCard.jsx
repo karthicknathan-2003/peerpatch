@@ -13,16 +13,16 @@ export default function RequestCard({ request, highlighted = false }) {
   return (
     <Link
       to={`/requests/${request.id}`}
-      className={`block glass-card p-5 transition-colors hover:border-white/20 ${
+      className={`block glass-card p-5 transition-colors hover:border-zinc-300 dark:hover:border-white/20 ${
         highlighted ? 'border-violet-500/40 bg-violet-500/5' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-semibold text-white leading-snug line-clamp-2 min-w-0">
+        <h3 className="font-semibold text-zinc-900 dark:text-white leading-snug line-clamp-2 min-w-0">
           {request.title}
         </h3>
         {highlighted && (
-          <Badge className="shrink-0 bg-violet-600/20 text-violet-300 border-violet-500/30 text-xs hover:bg-violet-600/20">
+          <Badge className="shrink-0 bg-violet-600/15 text-violet-700 dark:bg-violet-600/20 dark:text-violet-300 border-violet-500/30 text-xs hover:bg-violet-600/20">
             Match
           </Badge>
         )}
@@ -30,7 +30,7 @@ export default function RequestCard({ request, highlighted = false }) {
 
       {/* Repo & branch */}
       {(request.repoName || branch) && (
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-600 dark:text-zinc-400">
           {request.repoName && <span className="truncate max-w-full">{request.repoName}</span>}
           {branch && (
             <span className="inline-flex items-center gap-1 text-zinc-500 truncate max-w-full">
@@ -48,7 +48,7 @@ export default function RequestCard({ request, highlighted = false }) {
             <Badge
               key={tag}
               variant="secondary"
-              className="bg-white/5 border border-white/10 text-zinc-300 text-xs font-normal"
+              className="bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 text-xs font-normal"
             >
               {tag}
             </Badge>

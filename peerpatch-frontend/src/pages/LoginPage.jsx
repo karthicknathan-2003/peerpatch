@@ -7,6 +7,7 @@ import { ArrowLeft, GitPullRequest, MessageSquareCode, Star } from 'lucide-react
 import { useAuth } from '../context/AuthContext';
 import Logo from '../Logo';
 import GitHubIcon from '../components/GitHubIcon';
+import ThemeToggle from '../components/ThemeToggle';
 
 // Feature highlights shown beside the login card.
 const PERKS = [
@@ -38,19 +39,22 @@ export default function LoginPage() {
     if (loading) return null;
 
     return (
-        <div className="min-h-screen bg-zinc-950 text-white flex flex-col overflow-x-hidden">
+        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white flex flex-col overflow-x-hidden">
             {/* Minimal top navbar */}
-            <header className="shrink-0 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
+            <header className="shrink-0 border-b border-zinc-200 dark:border-white/5 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
                 <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
                     <Link to="/">
                         <Logo />
                     </Link>
-                    <Link to="/">
-                        <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-white hover:bg-white/5 gap-1.5">
-                            <ArrowLeft className="w-4 h-4" />
-                            Back to home
-                        </Button>
-                    </Link>
+                    <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <Link to="/">
+                            <Button variant="ghost" size="sm" className="text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/60 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/5 gap-1.5">
+                                <ArrowLeft className="w-4 h-4" />
+                                Back to home
+                            </Button>
+                        </Link>
+                    </div>
                 </div>
             </header>
 

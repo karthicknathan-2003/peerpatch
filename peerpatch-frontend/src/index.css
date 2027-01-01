@@ -60,10 +60,15 @@
 /* Glassmorphic card utility used throughout the app */
 @layer components {
   .glass-card {
-    background-color: rgb(255 255 255 / 5%);
+    background-color: rgb(255 255 255 / 85%);
     backdrop-filter: blur(8px);
-    border: 1px solid rgb(255 255 255 / 10%);
+    border: 1px solid rgb(0 0 0 / 8%);
     border-radius: 0.75rem;
+  }
+
+  .dark .glass-card {
+    background-color: rgb(255 255 255 / 5%);
+    border: 1px solid rgb(255 255 255 / 10%);
   }
 }
 

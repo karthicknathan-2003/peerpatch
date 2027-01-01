@@ -15,6 +15,7 @@ import {
 import Logo from '../Logo';
 import Footer from '../components/Footer';
 import GitHubIcon from '../components/GitHubIcon';
+import ThemeToggle from '../components/ThemeToggle';
 
 // Steps shown in the "How it works" section.
 const STEPS = [
@@ -99,17 +100,20 @@ function GlowOrb({ className }) {
 
 export default function HomePage() {
     return (
-        <div className="min-h-screen bg-zinc-950 text-white overflow-x-hidden">
+        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white overflow-x-hidden">
             {/* Top navigation bar */}
-            <header className="sticky top-0 z-50 border-b border-white/5 bg-zinc-950/80 backdrop-blur-md">
+            <header className="sticky top-0 z-50 border-b border-zinc-200 dark:border-white/5 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
                 <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
                     <Logo />
-                    <Link to="/login">
-                        <Button size="sm" className="bg-violet-600 hover:bg-violet-500 text-white gap-2 px-3">
-                            <GitHubIcon className="w-4 h-4" />
-                            Sign in with GitHub
-                        </Button>
-                    </Link>
+                    <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <Link to="/login">
+                            <Button size="sm" className="bg-violet-600 hover:bg-violet-500 text-white gap-2 px-3">
+                                <GitHubIcon className="w-4 h-4" />
+                                Sign in with GitHub
+                            </Button>
+                        </Link>
+                    </div>
                 </div>
             </header>
 

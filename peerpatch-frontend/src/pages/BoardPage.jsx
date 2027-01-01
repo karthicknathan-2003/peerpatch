@@ -59,7 +59,7 @@ export default function BoardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Review board</h1>
-          <p className="text-zinc-400 text-sm mt-1">
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm mt-1">
             {loading ? '…' : `${requests.length} open request${requests.length !== 1 ? 's' : ''}`}
           </p>
         </div>
@@ -71,7 +71,7 @@ export default function BoardPage() {
             placeholder="Search requests…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="pl-9 bg-white/5 border-white/10 text-white placeholder:text-zinc-500 focus-visible:ring-violet-500"
+            className="pl-9 bg-white dark:bg-white/5 border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder:text-zinc-500 focus-visible:ring-violet-500"
           />
         </div>
       </div>
@@ -85,8 +85,8 @@ export default function BoardPage() {
           onClick={() => setSelected(null)}
           className={`px-3 py-1 rounded-full text-sm font-medium border transition-colors ${
             !selectedStack
-              ? 'bg-violet-600/30 border-violet-500/50 text-violet-300'
-              : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white hover:border-white/20'
+              ? 'bg-violet-600/15 border-violet-500/40 text-violet-700 dark:bg-violet-600/30 dark:border-violet-500/50 dark:text-violet-300'
+              : 'bg-zinc-100 border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 dark:bg-white/5 dark:border-white/10 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/20'
           }`}
         >
           All
@@ -99,8 +99,8 @@ export default function BoardPage() {
             onClick={() => setSelected(prev => prev === ts.name ? null : ts.name)}
             className={`px-3 py-1 rounded-full text-sm font-medium border transition-colors ${
               selectedStack === ts.name
-                ? 'bg-violet-600/30 border-violet-500/50 text-violet-300'
-                : 'bg-white/5 border-white/10 text-zinc-400 hover:text-white hover:border-white/20'
+                ? 'bg-violet-600/15 border-violet-500/40 text-violet-700 dark:bg-violet-600/30 dark:border-violet-500/50 dark:text-violet-300'
+                : 'bg-zinc-100 border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 dark:bg-white/5 dark:border-white/10 dark:text-zinc-400 dark:hover:text-white dark:hover:border-white/20'
             }`}
           >
             {ts.name}
@@ -113,11 +113,11 @@ export default function BoardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="glass-card p-5 space-y-3">
-              <Skeleton className="h-4 w-3/4 bg-white/5" />
-              <Skeleton className="h-3 w-1/2 bg-white/5" />
+              <Skeleton className="h-4 w-3/4 bg-zinc-200 dark:bg-white/5" />
+              <Skeleton className="h-3 w-1/2 bg-zinc-200 dark:bg-white/5" />
               <div className="flex gap-2">
-                <Skeleton className="h-6 w-16 rounded-full bg-white/5" />
-                <Skeleton className="h-6 w-16 rounded-full bg-white/5" />
+                <Skeleton className="h-6 w-16 rounded-full bg-zinc-200 dark:bg-white/5" />
+                <Skeleton className="h-6 w-16 rounded-full bg-zinc-200 dark:bg-white/5" />
               </div>
             </div>
           ))}
@@ -128,8 +128,8 @@ export default function BoardPage() {
       {!loading && matched.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center gap-2">
-            <h2 className="text-sm font-semibold text-zinc-300">Matched for you</h2>
-            <Badge className="bg-violet-600/20 text-violet-300 border-violet-500/30 text-xs hover:bg-violet-600/20">
+            <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Matched for you</h2>
+            <Badge className="bg-violet-600/15 text-violet-700 dark:bg-violet-600/20 dark:text-violet-300 border-violet-500/30 text-xs hover:bg-violet-600/20">
               {matched.length}
             </Badge>
           </div>
@@ -146,7 +146,7 @@ export default function BoardPage() {
         <section className="space-y-3">
           {/* Only show the section label if there's also a "matched" section */}
           {matched.length > 0 && (
-            <h2 className="text-sm font-semibold text-zinc-300">All open requests</h2>
+            <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">All open requests</h2>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {others.map(r => (
@@ -159,11 +159,11 @@ export default function BoardPage() {
       {/* Empty state */}
       {!loading && filtered.length === 0 && (
         <div className="flex flex-col items-center justify-center py-24 text-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 flex items-center justify-center">
             <Inbox className="w-7 h-7 text-zinc-500" />
           </div>
           <div>
-            <p className="font-semibold text-zinc-300">No requests found</p>
+            <p className="font-semibold text-zinc-700 dark:text-zinc-300">No requests found</p>
             <p className="text-zinc-500 text-sm mt-1">
               {search || selectedStack
                 ? 'Try clearing your filters'
