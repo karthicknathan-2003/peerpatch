@@ -1,13 +1,13 @@
 package com.peerpatch.app.controller;
 
 import com.peerpatch.app.config.CookieFactory;
-import com.peerpatch.app.repository.UserRepository;
 import com.peerpatch.app.security.AppUser;
 import com.peerpatch.app.security.JwtUtil;
 import com.peerpatch.app.service.RefreshTokenService;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +22,7 @@ import java.util.Optional;
  * Rest Controller for user login, token refresh and logout using JWT and HTTP-only cookies.
  *
  * @author karthicknathan
+ * @since 12 Dec, 2026
  */
 @RestController
 @RequestMapping("/api/auth")
@@ -48,12 +49,7 @@ public class AuthController {
      */
     @PostMapping("/refresh")
     public ResponseEntity<?> refresh(HttpServletRequest req, HttpServletResponse res) {
-        // Extract the refresh_token cookie.
-        String rawToken = Arrays.stream(
-                        Optional.ofNullable(req.getCookies()).orElse(new Cookie[0]))
-                .filter(c -> "refresh_token".equals(c.getName()))
-                .map(Cookie::getValue)
-                .findFirst().orElse(null);
+        String rawToken = extractRefreshToken(req).orElse(null);
 
         if (rawToken == null) {
             return ResponseEntity.ok(Map.of("authenticated", false));
@@ -67,21 +63,13 @@ public class AuthController {
 
                     // Replace the old refresh token so it can't be used again.
                     String newRaw = refreshTokenService.rotateToken(rt, rt.getUser());
-                    Cookie newCookie = new Cookie("refresh_token", newRaw);
-                    newCookie.setHttpOnly(true);
-                    newCookie.setPath("/api/auth");
-                    newCookie.setMaxAge(7 * 24 * 3600);
-                    res.addCookie(newCookie);
+                    res.addHeader(HttpHeaders.SET_COOKIE, cookieFactory.create(newRaw).toString());
 
                     return ResponseEntity.ok(Map.of("accessToken", newAccess));
                 })
                 .orElseGet(() -> {
-                    // Clear stale/revoked cookie so subsequent refreshes stay clean
-                    Cookie clear = new Cookie("refresh_token", "");
-                    clear.setHttpOnly(true);
-                    clear.setPath("/api/auth");
-                    clear.setMaxAge(0);
-                    res.addCookie(clear);
+                    // Clear stale/revoked cookie so subsequent refreshes stay clean.
+                    res.addHeader(HttpHeaders.SET_COOKIE, cookieFactory.clear().toString());
                     return ResponseEntity.ok(Map.of("authenticated", String.valueOf(false)));
                 });
     }
@@ -97,20 +85,29 @@ public class AuthController {
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletRequest req, HttpServletResponse res) {
         // Revoke the refresh token in the database before clearing the browser cookie.
-        Arrays.stream(Optional.ofNullable(req.getCookies()).orElse(new Cookie[0]))
-                .filter(c -> "refresh_token".equals(c.getName()))
-                .map(Cookie::getValue)
-                .findFirst()
-                .ifPresent(refreshTokenService::revokeToken);
+        extractRefreshToken(req).ifPresent(refreshTokenService::revokeToken);
 
-        // Clear the cookie immediately
-        Cookie clear = new Cookie("refresh_token", "");
-        clear.setHttpOnly(true);
-        clear.setPath("/api/auth");
-        clear.setMaxAge(0); // expire immediately
-        res.addCookie(clear);
+        // Clear the cookie immediately.
+        res.addHeader(HttpHeaders.SET_COOKIE, cookieFactory.clear().toString());
 
         SecurityContextHolder.clearContext();
         return ResponseEntity.ok(Map.of("message", "Logged out"));
+    }
+
+    /**
+     * Reads the refresh token value from the incoming request cookies, if present.
+     *
+     * @param req The incoming request to inspect for cookies.
+     *
+     * @return An {@link Optional} containing the raw refresh token, or empty if not found.
+     */
+    private Optional<String> extractRefreshToken(HttpServletRequest req) {
+        if (req.getCookies() == null) {
+            return Optional.empty();
+        }
+        return Arrays.stream(req.getCookies())
+                .filter(c -> CookieFactory.NAME.equals(c.getName()))
+                .map(Cookie::getValue)
+                .findFirst();
     }
 }
